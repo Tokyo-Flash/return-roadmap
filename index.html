@@ -70,21 +70,12 @@
 
   <section class="card" aria-labelledby="ddayTitle">
     <h2 id="ddayTitle">복학 신청 D-Day</h2>
-    <p class="hint">첫 복학신청 날짜를 기준으로 남은 날을 보여줘요. 날짜가 바뀌면 아래에서 고치세요.</p>
+    <p class="hint">첫 복학신청 날짜를 기준으로 남은 날을 보여줘요.</p>
     <div class="dday">
       <div class="dday-badge" id="ddayBadge">D-?</div>
       <div class="dday-text" id="ddayText"></div>
     </div>
-    <div class="grid2" style="margin-top:14px">
-      <div>
-        <label class="field" for="applyDate">첫 복학신청 날짜</label>
-        <input type="date" id="applyDate">
-      </div>
-      <div>
-        <label class="field" for="applyLabel">일정 이름</label>
-        <input type="text" id="applyLabel" maxlength="60" placeholder="예: 첫 복학신청">
-      </div>
-    </div>
+    <div style="margin-top:14px"><label class="field" for="applyLabel">일정 이름</label><input type="text" id="applyLabel" maxlength="60" placeholder="예: 첫 복학신청"></div>
   </section>
 
   <section class="card" aria-labelledby="checkTitle">
@@ -264,9 +255,8 @@ function renderDday(){
   if(days == null) span.textContent = '날짜를 입력하면 남은 날을 보여줘요.';
   else if(days > 0) span.textContent = formatDate(data.applyDate) + '까지 ' + days + '일 남았어요.';
   else if(days === 0) span.textContent = formatDate(data.applyDate) + ', 오늘이에요.';
-  else span.textContent = formatDate(data.applyDate) + '에서 ' + (-days) + '일 지났어요. 다음 일정을 입력해 보세요.';
+  else span.textContent = formatDate(data.applyDate) + '에서 ' + (-days) + '일 지났어요.';
   text.appendChild(span);
-  document.getElementById('applyDate').value = data.applyDate;
   document.getElementById('applyLabel').value = data.applyLabel;
 }
 
@@ -436,11 +426,6 @@ function renderAll(){
   document.getElementById('memo').value = data.memo;
 }
 
-document.getElementById('applyDate').addEventListener('change', function(e){
-  data.applyDate = cleanDate(e.target.value);
-  saveData('날짜를 저장했어요.');
-  renderDday();
-});
 document.getElementById('applyLabel').addEventListener('change', function(e){
   data.applyLabel = cleanText(e.target.value.trim(), 60);
   saveData('저장했어요.');
