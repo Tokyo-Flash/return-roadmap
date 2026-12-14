@@ -258,6 +258,7 @@ function renderDday(){
   else span.textContent = formatDate(data.applyDate) + '에서 ' + (-days) + '일 지났어요.';
   text.appendChild(span);
   document.getElementById('applyLabel').value = data.applyLabel;
+  document.getElementById('applyDate').value = data.applyDate || '2026-12-22';
 }
 
 function renderChecks(){
@@ -431,6 +432,7 @@ document.getElementById('applyLabel').addEventListener('change', function(e){
   saveData('저장했어요.');
   renderDday();
 });
+document.getElementById('applyDate').addEventListener('change', function(e){ if(!e.target.value) return; data.applyDate = cleanDate(e.target.value) || data.applyDate; saveData('D-Day 날짜를 저장했어요.'); renderDday(); });
 document.getElementById('schoolName').addEventListener('change', function(e){
   data.schoolName = cleanText(e.target.value.trim(), 60);
   saveData('저장했어요.');
